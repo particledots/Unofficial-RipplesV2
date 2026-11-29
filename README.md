@@ -6,7 +6,7 @@ It is a separate plug-in from "Unofficial Ripples" (the first, 2019 circuit): di
 
 **Status, plainly:**
 * Built and tested on Linux (model tests, 29 deliberate-break checks, speed). The GitHub build repeats the tests on macOS; see the bottom for that result.
-* **Not yet loaded in Logic (M4 or Intel). Not yet listened to. Nobody has compared it with the hardware.** The tests check that the model does what the *drawing* says (gains, slopes, where it self-oscillates, clip). They cannot say whether it sounds like the real module. That is for Bryn to judge by ear.
+* **The owner has looked at it briefly (Oct 2026) and called it "incredible", mainly the filter-shape curve. Nothing more is recorded: which Mac, the Side Chain menu, Ping and automation, how it sounds in use, and any comparison with the hardware are not yet verified.** The tests check that the model does what the *drawing* says (gains, slopes, where it self-oscillates, clip). They cannot say whether it sounds like the real module. That is for Bryn to judge by ear.
 
 ## What it models
 
