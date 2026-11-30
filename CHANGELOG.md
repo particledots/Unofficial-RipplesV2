@@ -7,4 +7,5 @@
 * Nothing about the sound or the controls changed: the same 15 controls (ids, order, ranges, defaults, menu lists), the same texts and hover texts, click-a-number-to-type and double-click-to-reset as before. LP VCA LEVEL is now dimmed when OUTPUT is not LOW-PASS (it already had no effect then). The frequency read-out says "1.00 kHz" at 1000 Hz instead of "1000 Hz".
 * Fonts (Space Grotesk, Marcellus; SIL Open Font Licence, texts in `fonts/` and in the download) are built into the plug-in.
 * New check program (`check/Check.cpp`, run by the build on Linux) with golden files made from the code before the restyle.
-* **Not verified:** how the new panel looks and behaves in Logic on a real Mac. Checked by the build only.
+* Built and checked by the build (run 46424986603, green). **Confirmed by Bryn in Logic on both Macs, 30 Nov 2026:** "everything works"; shows as Kawanami V2 in the Audio Unit list and when loaded. Logic's plug-in menu still listed the old name for him (Logic's saved list; a rescan should refresh it, not yet reported).
+* **Not verified:** projects saved as "Unofficial Ripples V2" reopening in Kawanami V2 (same ID, so they should; not reported); how it sounds against the hardware.

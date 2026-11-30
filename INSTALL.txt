@@ -17,6 +17,7 @@ BY HAND:
    (In Finder: Go > Go to Folder..., paste the path.)
 4. In Logic: Settings > Plug-in Manager. Find "particledots: Kawanami V2" and click Reset & Rescan Selection
    (or rescan all). Put it on an audio or instrument track as an effect.
+   If Logic's plug-in menu still shows the old name "Unofficial Ripples V2", it is Logic's saved list: select the plug-in in Plug-in Manager and click Reset & Rescan Selection, then restart Logic.
    Projects that used "Unofficial Ripples V2" should open with Kawanami V2 in its place (same ID), with all settings as saved.
 5. Using the sidechain (FM, or a second audio input): put the plug-in on a track, then use the "Side Chain" menu in the plug-in
    window's header and pick a TRACK (for example your drum track). Choosing "input 1/2" does nothing; it must be a track.

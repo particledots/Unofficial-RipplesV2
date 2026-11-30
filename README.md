@@ -7,8 +7,9 @@ it is a model of the circuit, written from the drawing. Not a Mutable Instrument
 It is a separate plug-in from "Unofficial Ripples" (the first, 2019 circuit): different ID, both can be installed together.
 
 **Status, plainly:**
-* Built and tested on Linux (model tests, 29 deliberate-break checks, speed). The GitHub build repeats the tests on macOS; see the bottom for that result.
-* **The owner has looked at it briefly (Oct 2026) and called it "incredible", mainly the filter-shape curve. Nothing more is recorded: which Mac, the Side Chain menu, Ping and automation, how it sounds in use, and any comparison with the hardware are not yet verified.** The tests check that the model does what the *drawing* says (gains, slopes, where it self-oscillates, clip). They cannot say whether it sounds like the real module. That is for Bryn to judge by ear.
+* Built and tested on Linux and on the GitHub macOS runner (model tests, 29 deliberate-break checks, speed, whole-plug-in check, and the panel check program `check/Check.cpp`; all green on 30 Nov 2026, run 46424986603).
+* **Confirmed by Bryn in Logic:** 29 Nov 2026 (both Macs, as "Unofficial Ripples V2"): loads, Side Chain menu, SIDECHAIN LEVEL bar, every FM source including FIRE PING (also automated), input clip light. 30 Nov 2026 (both Macs, the new name and panel): "everything works"; the plug-in shows as Kawanami V2 in the Audio Unit list and when loaded. Logic's plug-in menu kept showing the old name "Unofficial Ripples V2" for a while (Logic's saved plug-in list; see INSTALL.txt, step 4).
+* **Not verified:** how it sounds next to the hardware (none planned), CPU in Logic, and that projects saved under the old name reopen in the new one (the plug-in ID is the same, so they should, but Bryn did not report it). The tests check that the model does what the *drawing* says (gains, slopes, where it self-oscillates, clip). They cannot say whether it sounds like the real module. That is for Bryn to judge by ear.
 
 ## What it models
 
