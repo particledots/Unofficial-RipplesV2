@@ -114,13 +114,14 @@ int main() {
       juce::MemoryBlock mb; p.getStateInformation(mb); Proc q; q.setStateInformation(mb.getData(), (int) mb.getSize());
       CHECK(std::fabs(*q.apvts.getRawParameterValue("freq") - 3333.0f) < 1.0f && std::fabs(*q.apvts.getRawParameterValue("reso") - 0.55f) < 1e-3f && (int) *q.apvts.getRawParameterValue("output") == 2 && (int) *q.apvts.getRawParameterValue("fmsrc") == 3, "state did not come back"); }
     // the panel: builds, draws, at the size it asks for, and the controls are wired to the parameters
-    { Proc p; std::unique_ptr<juce::AudioProcessorEditor> ed(p.createEditor()); CHECK(ed != nullptr && ed->getWidth() >= 800 && ed->getHeight() >= 560, "editor size");
+    // (the full panel checks are in check/Check.cpp)
+    { Proc p; std::unique_ptr<juce::AudioProcessorEditor> ed(p.createEditor()); CHECK(ed != nullptr && ed->getWidth() == 760 && ed->getHeight() == 668, "editor size");
       auto img = ed->createComponentSnapshot(ed->getLocalBounds(), true, 1.0f); CHECK(img.isValid() && img.getWidth() > 100, "editor did not draw");
-      int sliders = 0, buttons = 0; std::function<void(juce::Component*)> walk = [&](juce::Component* c) { if (dynamic_cast<juce::Slider*>(c)) ++sliders; if (dynamic_cast<juce::Button*>(c)) ++buttons; for (auto* ch : c->getChildren()) walk(ch); };
-      walk(ed.get()); CHECK(sliders == 10 && buttons == 12, "panel has %d knobs and %d buttons (expected 10 and 12)", sliders, buttons);
-      // every child sits inside the window and no two knobs/buttons overlap
-      std::vector<juce::Rectangle<int>> r; std::function<void(juce::Component*)> w2 = [&](juce::Component* c) { for (auto* ch : c->getChildren()) { if (dynamic_cast<juce::Slider*>(ch) || dynamic_cast<juce::Button*>(ch)) { CHECK(ed->getLocalBounds().contains(ch->getBounds()), "a control sticks out of the window"); r.push_back(ch->getBounds()); } } };
-      w2(ed.get()); for (size_t i = 0; i < r.size(); ++i) for (size_t j = i + 1; j < r.size(); ++j) CHECK(!r[i].intersects(r[j]), "two controls overlap: %d,%d %dx%d and %d,%d %dx%d", r[i].getX(), r[i].getY(), r[i].getWidth(), r[i].getHeight(), r[j].getX(), r[j].getY(), r[j].getWidth(), r[j].getHeight()); }
+      int knobs = 0, switches = 0; std::function<void(juce::Component*)> walk = [&](juce::Component* c) { if (dynamic_cast<juce::Slider*>(c)) ++knobs; if (dynamic_cast<AnmSegments*>(c)) ++switches; for (auto* ch : c->getChildren()) walk(ch); };
+      walk(ed.get()); CHECK(knobs == 10 && switches == 5, "panel has %d knobs and %d switches (expected 10 and 5)", knobs, switches);
+      // every knob and switch sits inside the window and no two of them overlap
+      std::vector<juce::Rectangle<int>> r; std::function<void(juce::Component*)> w2 = [&](juce::Component* c) { for (auto* ch : c->getChildren()) { if (dynamic_cast<juce::Slider*>(ch) || dynamic_cast<AnmSegments*>(ch)) { CHECK(ed->getLocalBounds().contains(ch->getBounds()), "a control sticks out of the window"); r.push_back(ch->getBounds()); } } };
+      w2(ed->getChildComponent(0)); CHECK(r.size() == 15, "found %d knobs and switches (expected 15)", (int) r.size()); for (size_t i = 0; i < r.size(); ++i) for (size_t j = i + 1; j < r.size(); ++j) CHECK(!r[i].intersects(r[j]), "two controls overlap: %d,%d %dx%d and %d,%d %dx%d", r[i].getX(), r[i].getY(), r[i].getWidth(), r[i].getHeight(), r[j].getX(), r[j].getY(), r[j].getWidth(), r[j].getHeight()); }
 
     printf("%d checks, %d failed\n", total, failed);
     return failed ? 1 : 0;

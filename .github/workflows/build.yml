@@ -56,6 +56,19 @@ jobs:
       - name: Build AU + VST3
         run: cmake --build build --target UnofficialRipples2_AU UnofficialRipples2_VST3 -j4
 
+      - name: "Check the plug-in identity (must not change; saved projects find the plug-in by it)"
+        run: |
+          P="build/UnofficialRipples2_artefacts/Release/AU/Kawanami V2.component/Contents/Info.plist"
+          [ -f "$P" ] || { echo "::error::AU bundle 'Kawanami V2.component' not found"; ls build/UnofficialRipples2_artefacts/Release/AU; exit 1; }
+          get() { /usr/libexec/PlistBuddy -c "Print :AudioComponents:0:$1" "$P"; }
+          ok=0
+          [ "$(get type)" = "aufx" ] || { echo "::error::AU type is $(get type), expected aufx"; ok=1; }
+          [ "$(get subtype)" = "URv2" ] || { echo "::error::AU subtype is $(get subtype), expected URv2"; ok=1; }
+          [ "$(get manufacturer)" = "Ptdt" ] || { echo "::error::AU manufacturer is $(get manufacturer), expected Ptdt"; ok=1; }
+          [ "$(get name)" = "particledots: Kawanami V2" ] || { echo "::error::AU name is $(get name), expected particledots: Kawanami V2"; ok=1; }
+          echo "AU identity: $(get type) $(get subtype) $(get manufacturer) / $(get name)"
+          exit $ok
+
       - name: Ad-hoc sign (lets Apple silicon load an unsigned build)
         run: |
           for b in build/UnofficialRipples2_artefacts/Release/AU/*.component build/UnofficialRipples2_artefacts/Release/VST3/*.vst3; do
@@ -64,21 +77,54 @@ jobs:
 
       - name: Package
         run: |
-          mkdir -p dist
-          cp -R build/UnofficialRipples2_artefacts/Release/AU/*.component dist/
-          cp -R build/UnofficialRipples2_artefacts/Release/VST3/*.vst3 dist/
-          cp README.md dist/README.md
-          cp INSTALL.txt dist/INSTALL.txt
-          lipo -archs dist/*.component/Contents/MacOS/*
-          for a in arm64 x86_64; do echo "== $a"; lipo -thin $a dist/*.component/Contents/MacOS/* -output /tmp/slice_$a; otool -l /tmp/slice_$a | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN" | grep -E "minos|version"; done
-          # Easy installer for Logic (double-click; same file in every Unofficial plugin)
-          cp tools/install/Install-Unofficial-Plugin.command dist/
-          chmod +x dist/Install-Unofficial-Plugin.command
-          if [ -f dist/INSTALL.txt ]; then printf '\nEASY INSTALL (Logic, Audio Unit): double-click Install-Unofficial-Plugin.command in this folder. It asks for your Mac password once.\n' >> dist/INSTALL.txt; fi
-          [ -x dist/Install-Unofficial-Plugin.command ] || { echo "::error::PACKAGE missing Install-Unofficial-Plugin.command"; exit 1; }
-          ditto -c -k --keepParent dist Unofficial-RipplesV2-macOS.zip
+          D=Kawanami-V2-macOS
+          mkdir -p $D
+          cp -R build/UnofficialRipples2_artefacts/Release/AU/*.component $D/
+          cp -R build/UnofficialRipples2_artefacts/Release/VST3/*.vst3 $D/
+          cp README.md $D/README.md
+          cp INSTALL.txt $D/INSTALL.txt
+          cp fonts/OFL-*.txt $D/      # the fonts built into the panel are under the SIL Open Font Licence
+          lipo -archs $D/*.component/Contents/MacOS/*
+          for a in arm64 x86_64; do echo "== $a"; lipo -thin $a $D/*.component/Contents/MacOS/* -output /tmp/slice_$a; otool -l /tmp/slice_$a | grep -A4 -E "LC_BUILD_VERSION|LC_VERSION_MIN" | grep -E "minos|version"; done
+          # Easy installer for Logic (double-click; it also removes the old "Unofficial Ripples V2" copy, which has the same plug-in ID)
+          cp tools/install/Install-Unofficial-Plugin.command $D/
+          chmod +x $D/Install-Unofficial-Plugin.command
+          if [ -f $D/INSTALL.txt ]; then printf '\nEASY INSTALL (Logic, Audio Unit): double-click Install-Unofficial-Plugin.command in this folder. It asks for your Mac password once.\n' >> $D/INSTALL.txt; fi
+          [ -x $D/Install-Unofficial-Plugin.command ] || { echo "::error::PACKAGE missing Install-Unofficial-Plugin.command"; exit 1; }
+          ditto -c -k --keepParent $D Kawanami-V2-macOS.zip
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Unofficial-RipplesV2-macOS
-          path: Unofficial-RipplesV2-macOS.zip
+          name: Kawanami-V2-macOS
+          path: Kawanami-V2-macOS.zip
+
+  # The panel and the plug-in layer without a host (control list, saved projects, panel fit, title pixels, drawing cost).
+  # Also writes pictures of the panel. Runs on Linux because it needs no Mac.
+  plugin-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxext-dev libfreetype-dev libfontconfig1-dev libgl1-mesa-dev libasound2-dev
+      - name: Configure
+        run: cmake -S . -B check-build -DCMAKE_BUILD_TYPE=Release
+      - name: Build Ripples2Check
+        run: cmake --build check-build --target Ripples2Check -j4
+      - name: Run Ripples2Check
+        shell: bash {0}
+        run: |
+          CHK=$(find check-build -name Ripples2Check -type f | head -1)
+          "$CHK" > check.log 2>&1; rc=$?; cat check.log
+          if [ $rc -ne 0 ]; then grep -n "FAIL" check.log | head -15 | while IFS= read -r l; do echo "::error::Ripples2Check: $l"; done; fi
+          exit $rc
+      - name: Panel pictures
+        run: |
+          CHK=$(find check-build -name Ripples2Check -type f | head -1)
+          "$CHK" --snapshot panel-pictures
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: panel-pictures
+          path: panel-pictures

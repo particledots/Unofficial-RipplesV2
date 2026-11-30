@@ -1,4 +1,6 @@
-# Unofficial Ripples V2 — AU / VST3 (experiment)
+# Kawanami V2 — AU / VST3 (experiment)
+
+*(Called "Unofficial Ripples V2" until 30 Nov 2026. Same plug-in inside: the plug-in ID (`URv2`, manufacturer `Ptdt`) and every control are unchanged, so saved projects still load. The panel was restyled in the "gold sections" look. See `CHANGELOG.md`.)*
 
 A software model of the **2020 revision of the Ripples filter circuit** (schematic `ripples_v90`). The hardware has no firmware, so this is not a port of code:
 it is a model of the circuit, written from the drawing. Not a Mutable Instruments product, and not made or endorsed by the module's makers.
@@ -45,7 +47,7 @@ It is a separate plug-in from "Unofficial Ripples" (the first, 2019 circuit): di
 | FIRE PING | click to fire the Ping envelope once (also an automatable parameter) |
 | SIDECHAIN IN | how much of the sidechain track is mixed into the filter's audio |
 
-The panel has a curve of the filter's shape at the current settings (small-signal maths, not a measurement), an input-clip light, a sidechain level bar, an FM meter, and a line at the bottom that explains whatever the mouse is over. Every control is a normal parameter, so all can be automated.
+The panel has a curve of the filter's shape at the current settings (small-signal maths, not a measurement), an input-clip lamp, a sidechain lamp and level bar, an FM meter, and a hint box at the bottom that explains whatever the mouse is over. Click the number under a knob to type a value; double-click a knob to reset it. LP VCA LEVEL is dimmed unless OUTPUT is LOW-PASS. Every control is a normal parameter, so all can be automated.
 
 ## Sidechain in Logic
 
@@ -56,13 +58,14 @@ The sidechain bus is declared from the first install. Use the **Side Chain** men
 * `tests/ripples2_test.cpp` (no JUCE, ~1,800 checks): oversampler; numbers worked out by hand from the schematic's component values; every output against the circuit equations (and the panel's response curve); slopes and corner levels; sample-rate independence; resonance (threshold, pitch, peak height by hand formula, level bounded); input stage (clip against an independent solve, gain range, second input); VCA; stability with random extreme settings; output switching; FM (+1 octave = double frequency, timing, audio-rate); rail bend; both tapers; envelope and ping timing; silence and reset.
 * `tools/mutate.sh`: 29 deliberate breaks (wrong sign, wrong resistor, no warping, wrong gains, no clip, wrong zener, 5 V level, VCA not saturating, FM wrong/upside down/not delayed, taper wrong, ping/envelope timing, …); each must make the tests fail. (Rail clipping inside the four stages cannot be reached by any signal the circuit makes, so it has no test.)
 * `tools/proc_test.cpp` (the whole plug-in, in the build): sidechain bus reaches FM, second input and meters; every FM source; Ping; outputs/slopes; self-oscillation on every output; state save/load; mono layout; the panel builds, draws, and no two controls overlap.
+* `check/Check.cpp` (the panel and the plug-in layer, no host; runs on Linux in the build): the control list and a saved project are identical to the ones from before the restyle (`check/golden/`); the title fits between its ornament lines (measured and in the drawn pixels, at 100% and 200%); every text fits its place; nothing is drawn outside the frames or cut off; clicks reach the switches; FIRE PING fires and lets go; LP VCA LEVEL dims for band-pass and high-pass; the 15 hover texts fit; the 30-times-a-second update is lighter than drawing the whole panel. It also writes pictures of the panel (the `panel-pictures` download of each run).
 * Speed on the Linux test machine: about 2.2% of one core for a stereo instance at 48 kHz (2.5% with FM and the second input). **Not measured on a Mac or in Logic.**
 
 Run the model tests yourself: `c++ -std=c++17 -O2 -Isrc tests/ripples2_test.cpp -o ripples2_test && ./ripples2_test`.
 
 ## Build
 
-GitHub Actions, macOS runner, universal (arm64 + x86_64), minimum macOS 11. Download the **Unofficial-RipplesV2-macOS** artifact from the latest passing run, then follow `INSTALL.txt` inside.
+GitHub Actions, macOS runner, universal (arm64 + x86_64), minimum macOS 11. Download the **Kawanami-V2-macOS** artifact from the latest passing run, then follow `INSTALL.txt` inside.
 
 ## Licence and credit
 

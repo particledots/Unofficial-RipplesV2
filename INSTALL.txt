@@ -1,20 +1,29 @@
-UNOFFICIAL RIPPLES V2  (AU + VST3)  -  how to install
+KAWANAMI V2  (AU + VST3)  -  how to install
+(This is the plug-in that was called "Unofficial Ripples V2". Same plug-in inside, new name and a new panel.)
 
-1. Unzip the download. You get a folder called "Unofficial-RipplesV2-macOS".
-2. Open Terminal and paste this (change the path if you unzipped somewhere else). It clears the "downloaded from the internet" block:
-      xattr -dr com.apple.quarantine ~/Downloads/Unofficial-RipplesV2-macOS/*
-3. Copy  "Unofficial Ripples V2.component"  into  ~/Library/Audio/Plug-Ins/Components/
-   Copy  "Unofficial Ripples V2.vst3"       into  ~/Library/Audio/Plug-Ins/VST3/
+EASIEST: double-click "Install-Unofficial-Plugin.command" in this folder. It asks for your Mac password once, removes the old
+"Unofficial Ripples V2" copy, and installs "Kawanami V2" for Logic (Audio Unit). Then skip to step 4.
+
+BY HAND:
+1. Unzip the download. You get a folder called "Kawanami-V2-macOS".
+2. FIRST delete the old copies, because the old and new have the same plug-in ID and Logic would get confused:
+      "Unofficial Ripples V2.component"  in  ~/Library/Audio/Plug-Ins/Components/  (and in /Library/Audio/Plug-Ins/Components/ if you put it there)
+      "Unofficial Ripples V2.vst3"       in  ~/Library/Audio/Plug-Ins/VST3/
+   Do NOT delete "Unofficial Ripples" (the first one, without V2): it is a different plug-in.
+3. Open Terminal and paste this (change the path if you unzipped somewhere else). It clears the "downloaded from the internet" block:
+      xattr -dr com.apple.quarantine ~/Downloads/Kawanami-V2-macOS/*
+   Copy  "Kawanami V2.component"  into  ~/Library/Audio/Plug-Ins/Components/
+   Copy  "Kawanami V2.vst3"       into  ~/Library/Audio/Plug-Ins/VST3/
    (In Finder: Go > Go to Folder..., paste the path.)
-   This is a NEW plug-in with its own ID. It does not replace "Unofficial Ripples" (the first one), so both can be installed.
-   If you installed an earlier build of V2, delete its .component and .vst3 first.
-4. In Logic: Settings > Plug-in Manager. Find "particledots: Unofficial Ripples V2" and click Reset & Rescan Selection
+4. In Logic: Settings > Plug-in Manager. Find "particledots: Kawanami V2" and click Reset & Rescan Selection
    (or rescan all). Put it on an audio or instrument track as an effect.
+   Projects that used "Unofficial Ripples V2" should open with Kawanami V2 in its place (same ID), with all settings as saved.
 5. Using the sidechain (FM, or a second audio input): put the plug-in on a track, then use the "Side Chain" menu in the plug-in
    window's header and pick a TRACK (for example your drum track). Choosing "input 1/2" does nothing; it must be a track.
    Then on the panel: FM SOURCE = SIDECHAIN and raise FM AMOUNT, or raise SIDECHAIN IN to hear that track through the filter.
-   The SIDECHAIN LEVEL bar on the panel moves when the sidechain is really connected.
+   The SIDECHAIN LEVEL lamp and bar on the panel show when the sidechain is really connected.
 6. No sidechain at all? Use FM SOURCE = PING ENV. and click FIRE PING, or ENVELOPE (follows the plug-in's own input), or OWN INPUT.
 7. The plug-in reports about 31 samples of delay to Logic (its oversampling filters).
+8. Click a number under a knob to type a value. Double-click a knob to put it back to its start value.
 
-Not checked yet by anyone: loading in Logic, MIDI/automation of PING, how it sounds next to the hardware. Please tell me what you find.
+Not checked yet by anyone in Logic: the new panel, MIDI/automation of PING, how it sounds next to the hardware. Please tell me what you find.

@@ -1,0 +1,15 @@
+freq|Frequency|v1|float|5 21700 0 0.25|default 1000
+reso|Resonance|v1|float|0 1 0 1|default 0
+taper|Resonance taper|v1|choice|0 1 1 1|default 0|Smooth;As drawn
+output|Output|v1|choice|0 2 1 1|default 0|Low-pass;Band-pass;High-pass
+slope|Slope|v1|choice|0 1 1 1|default 1|12 dB;24 dB
+vca|Low-pass VCA level|v1|float|0 1 0 1|default 0.3
+ingain|Input stage gain|v1|float|-14.2252 3.57954 0 1|default 0
+trim|Input trim|v1|float|-24 24 0 1|default 0
+outgain|Output gain|v1|float|-24 24 0 1|default 0
+in2|Sidechain audio (IN 2)|v1|float|0 1 0 1|default 0
+fm|FM amount|v1|float|-1 1 0 1|default 0
+fmsrc|FM source|v1|choice|0 3 1 1|default 0|Sidechain;Own input;Envelope;Ping
+fmatk|FM attack|v1|float|0.1 100 0 0.4|default 1
+fmdec|FM decay|v1|float|5 3000 0 0.4|default 150
+ping|Ping|v1|bool|0 1 1 1|default 0
